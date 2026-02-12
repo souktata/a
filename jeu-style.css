@@ -1,0 +1,686 @@
+/* ===== STYLE SAINT-VALENTIN SEXY ===== */
+/* Rouge passion · Rose glamour · Doré chic · Blanc élégant */
+/* Design parfait pour un jeu romantique et sensuel */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* --------------------------------------------- */
+/* 1. FOND GÉNÉRAL - Dégradé sensuel           */
+/* --------------------------------------------- */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: radial-gradient(circle at 30% 30%, #ffb6c1, #ffe4e1, #fff0f5);
+    /* Variante plus sophistiquée (décommentez si préférée) :
+    background: linear-gradient(145deg, #ff9a9e, #fad0c4, #fadadd); */
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    position: relative;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+/* --------------------------------------------- */
+/* 2. CŒURS FLOTTANTS (rouges, roses, dorés)   */
+/* --------------------------------------------- */
+.heart-bg {
+    position: fixed;
+    color: rgba(212, 63, 107, 0.25);  /* rose framboise transparent */
+    font-size: 24px;
+    animation: float 15s infinite linear;
+    z-index: 0;
+    pointer-events: none;
+    text-shadow: 0 0 10px #f9e076;    /* lueur dorée */
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0.2;
+    }
+    10% {
+        opacity: 0.9;
+    }
+    90% {
+        opacity: 0.9;
+    }
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* --------------------------------------------- */
+/* 3. CONTENEUR PRINCIPAL - verre dépoli chic   */
+/* --------------------------------------------- */
+.game-container {
+    width: 100%;
+    max-width: 800px;
+    background: rgba(255, 245, 245, 0.9);
+    backdrop-filter: blur(8px);
+    border-radius: 35px;
+    box-shadow: 0 20px 40px rgba(210, 60, 100, 0.3);
+    overflow: visible;
+    position: relative;
+    z-index: 10;
+    margin: 20px auto;
+    border: 2px solid #ffb7c5;        /* rose poudré */
+}
+
+/* --------------------------------------------- */
+/* 4. ÉCRANS (animations)                       */
+/* --------------------------------------------- */
+.screen {
+    display: none;
+    padding: 40px;
+    animation: fadeIn 0.8s ease;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --------------------------------------------- */
+/* 5. ÉCRAN D'ACCUEIL - titres glamours         */
+/* --------------------------------------------- */
+.game-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.5rem;
+    background: linear-gradient(45deg, #b30047, #d43f6b, #f9e076);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-align: center;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px rgba(255, 192, 203, 0.5);
+}
+
+.game-subtitle {
+    font-size: 1.4rem;
+    color: #b30047;                  /* rouge profond */
+    text-align: center;
+    margin-bottom: 15px;
+    text-shadow: 1px 1px 2px rgba(255, 218, 185, 0.8);
+}
+
+.instruction-text {
+    font-size: 1.2rem;
+    color: #b30047;
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 40px;
+    padding: 15px;
+    background: rgba(255, 240, 245, 0.8);
+    border-radius: 15px;
+    border: 2px dashed #d43f6b;       /* rose framboise */
+}
+
+/* --------------------------------------------- */
+/* 6. CŒUR BATTANT (animation)                  */
+/* --------------------------------------------- */
+.heart-large {
+    font-size: 100px;
+    animation: heartbeat 1.5s ease infinite;
+    display: inline-block;
+    color: #d43f6b;
+    text-shadow: 0 0 20px #f9e076;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+/* --------------------------------------------- */
+/* 7. BOUTONS PRINCIPAUX (rouge/doré)           */
+/* --------------------------------------------- */
+.game-btn {
+    background: linear-gradient(135deg, #d43f6b, #b30047, #ffb7c5);
+    color: white;
+    border: 2px solid #ffe5b4;        /* or pâle */
+    padding: 18px 40px;
+    font-size: 1.3rem;
+    border-radius: 50px;
+    cursor: pointer;
+    display: block;
+    margin: 30px auto;
+    width: 80%;
+    max-width: 300px;
+    transition: all 0.3s ease;
+    font-weight: bold;
+    box-shadow: 0 10px 20px rgba(178, 34, 34, 0.3), 0 0 15px rgba(249, 224, 118, 0.4);
+}
+
+.game-btn:hover {
+    transform: translateY(-5px);
+    background: linear-gradient(135deg, #b30047, #9e2b4f);
+    box-shadow: 0 15px 25px rgba(30, 58, 138, 0.4), 0 0 25px rgba(249, 224, 118, 0.7);
+}
+
+.game-btn.pulse {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* --------------------------------------------- */
+/* 8. RÈGLES DU JEU (bordures rouges/dorées)    */
+/* --------------------------------------------- */
+.rules {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 15px;
+    padding: 25px;
+    margin-top: 30px;
+    border-left: 5px solid #b30047;
+    border-right: 5px solid #d43f6b;
+    box-shadow: 0 0 0 1px #f9e076 inset;
+}
+
+.rules h3 {
+    background: linear-gradient(45deg, #b30047, #d43f6b);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.rules ul {
+    list-style: none;
+    padding-left: 20px;
+}
+
+.rules li {
+    padding: 8px 0;
+    position: relative;
+    padding-left: 30px;
+    color: #b30047;
+}
+
+.rules li:before {
+    content: '❤️';
+    position: absolute;
+    left: 0;
+    filter: drop-shadow(0 0 3px #f9e076);
+}
+
+/* --------------------------------------------- */
+/* 9. EN-TÊTE DU JEU (score, niveau)           */
+/* --------------------------------------------- */
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    background: linear-gradient(135deg, #d43f6b, #b30047, #ffb7c5);
+    padding: 15px 25px;
+    border-radius: 50px;
+    margin-bottom: 30px;
+    font-weight: bold;
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+    border: 1px solid #ffe5b4;
+    box-shadow: 0 0 10px rgba(249, 224, 118, 0.3);
+}
+
+/* --------------------------------------------- */
+/* 10. ZONE QUESTION                            */
+/* --------------------------------------------- */
+.question-container {
+    text-align: center;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 30px;
+    margin-bottom: 30px;
+    border: 3px solid #d43f6b;
+    box-shadow: 0 0 0 2px #f9e076 inset;
+}
+
+.question-counter {
+    font-size: 1.1rem;
+    color: #a11d2b;                  /* rouge bordeaux */
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.question-text {
+    font-size: 1.8rem;
+    color: #b30047;
+    margin: 20px 0;
+    font-weight: bold;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-shadow: 2px 2px 5px rgba(255, 192, 203, 0.3);
+}
+
+.emoji-reaction {
+    font-size: 2rem;
+    margin-top: 15px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* --------------------------------------------- */
+/* 11. BOUTONS OUI / NON                        */
+/* --------------------------------------------- */
+.options-container {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    margin: 40px 0;
+    position: relative;
+}
+
+.option-btn {
+    padding: 25px;
+    font-size: 1.5rem;
+    border: none;
+    border-radius: 60px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    position: relative;
+    min-height: 80px;
+    border: 3px solid white;
+}
+
+.yes-btn {
+    background: linear-gradient(145deg, #d43f6b, #b30047, #ffb7c5);
+    color: white;
+    box-shadow: 0 10px 20px rgba(178, 34, 34, 0.3), 0 0 15px rgba(249, 224, 118, 0.4);
+    border: 2px solid #ffe5b4;
+}
+
+.yes-btn:hover {
+    transform: scale(1.05);
+    background: linear-gradient(145deg, #b30047, #9e2b4f);
+    box-shadow: 0 15px 25px rgba(30, 58, 138, 0.4), 0 0 25px rgba(249, 224, 118, 0.7);
+}
+
+.no-btn {
+    background: linear-gradient(145deg, #a11d2b, #7a1a2c);
+    color: white;
+    box-shadow: 0 10px 20px rgba(178, 34, 34, 0.3);
+    border: 2px solid #ffb6c1;
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+
+.btn-subtext {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    font-weight: normal;
+    margin-left: 10px;
+}
+
+/* --------------------------------------------- */
+/* 12. FEEDBACK                                 */
+/* --------------------------------------------- */
+.game-feedback {
+    text-align: center;
+    font-size: 1.3rem;
+    color: #b30047;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 50px;
+    margin: 20px 0;
+    min-height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    border: 2px solid #d43f6b;
+    box-shadow: 0 0 0 1px #f9e076 inset;
+}
+
+/* --------------------------------------------- */
+/* 13. BLOQUEUR (quand on clique sur NON)      */
+/* --------------------------------------------- */
+.blocker {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+    animation: blockerFadeIn 0.3s ease;
+}
+
+.blocker-content {
+    background: white;
+    padding: 40px;
+    border-radius: 25px;
+    text-align: center;
+    max-width: 500px;
+    width: 90%;
+    animation: shake 0.5s ease;
+    border: 5px solid #b30047;
+    box-shadow: 0 0 0 3px #f9e076 inset;
+}
+
+.blocker-content h2 {
+    color: #b30047;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 0 #ffe5b4;
+}
+
+/* --------------------------------------------- */
+/* 14. MESSAGES D'AMOUR FLOTTANTS              */
+/* --------------------------------------------- */
+.love-messages {
+    position: relative;
+    width: 100%;
+    height: 0;
+    pointer-events: none;
+}
+
+.message {
+    position: absolute;
+    font-size: 1.2rem;
+    color: #b30047;
+    font-weight: bold;
+    opacity: 0;
+    animation: floatUp 4s ease forwards;
+    z-index: 100;
+    text-shadow: 1px 1px 2px white, 0 0 10px #f9e076;
+}
+
+@keyframes floatUp {
+    0% {
+        opacity: 0;
+        transform: translateY(0) scale(0.5);
+    }
+    20% {
+        opacity: 1;
+        transform: translateY(-20px) scale(1);
+    }
+    80% {
+        opacity: 1;
+        transform: translateY(-100px) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-150px) scale(0.5);
+    }
+}
+
+/* --------------------------------------------- */
+/* 15. BOUTONS DE NAVIGATION                    */
+/* --------------------------------------------- */
+.nav-buttons {
+    margin-top: 30px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.nav-btn {
+    background: white;
+    color: #b30047;
+    border: 2px solid #d43f6b;
+    padding: 12px 25px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+    box-shadow: 0 0 10px rgba(249, 224, 118, 0.2);
+}
+
+.nav-btn:hover {
+    background: #d43f6b;
+    color: white;
+    border-color: #f9e076;
+    transform: translateY(-3px);
+    box-shadow: 0 0 15px #f9e076;
+}
+
+/* --------------------------------------------- */
+/* 16. ÉCRAN DE VICTOIRE                        */
+/* --------------------------------------------- */
+.victory-title {
+    font-size: 2.8rem;
+    background: linear-gradient(45deg, #b30047, #d43f6b, #f9e076);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 20px 0;
+    text-shadow: 0 0 15px rgba(255, 192, 203, 0.5);
+}
+
+.trophy {
+    font-size: 80px;
+    color: #ffd700;
+    filter: drop-shadow(0 0 15px #f9e076);
+    animation: spin 5s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotateY(0); }
+    100% { transform: rotateY(360deg); }
+}
+
+.final-score {
+    background: linear-gradient(145deg, #d43f6b, #b30047, #ffb7c5);
+    padding: 25px;
+    border-radius: 50px;
+    margin: 30px 0;
+    color: white;
+    border: 2px solid #ffe5b4;
+    box-shadow: 0 0 20px rgba(249, 224, 118, 0.4);
+}
+
+.surprise-box {
+    background: rgba(255, 255, 255, 0.95);
+    border: 3px dashed #d43f6b;
+    border-radius: 30px;
+    padding: 25px;
+    margin: 30px 0;
+    box-shadow: 0 0 0 2px #f9e076 inset;
+}
+
+.final-letter {
+    border-left: 5px solid #b30047;
+    border-right: 5px solid #d43f6b;
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(178, 34, 34, 0.1);
+}
+
+/* --------------------------------------------- */
+/* 17. MODAL GALERIE PHOTOS (sexy & chic)       */
+/* --------------------------------------------- */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 3000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: #fff8fa;
+    margin: auto;
+    padding: 30px;
+    border-radius: 40px;
+    width: 90%;
+    max-width: 700px;
+    text-align: center;
+    position: relative;
+    border: 5px solid #d43f6b;
+    box-shadow: 0 0 0 3px #f9e076 inset;
+    animation: modalPop 0.4s ease;
+}
+
+@keyframes modalPop {
+    0% { transform: scale(0.7); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.close-modal {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    font-size: 35px;
+    font-weight: bold;
+    color: #b30047;
+    cursor: pointer;
+    transition: 0.3s;
+    text-shadow: 0 0 10px #f9e076;
+}
+
+.close-modal:hover {
+    color: #d43f6b;
+    transform: scale(1.2);
+}
+
+.carousel-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 30px 0;
+    gap: 15px;
+}
+
+.carousel-slide {
+    width: 100%;
+    max-width: 500px;
+    height: 300px;
+    overflow: hidden;
+    border-radius: 25px;
+    border: 3px solid white;
+    box-shadow: 0 0 0 2px #d43f6b, 0 0 0 4px #f9e076;
+    background: linear-gradient(145deg, #fff5f5, #ffffff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.carousel-slide img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;            /* PAS DE ZOOM, photo entière */
+    transition: transform 0.3s;
+    border-radius: 10px;
+}
+
+.carousel-slide img:hover {
+    transform: scale(1.02);
+}
+
+.carousel-btn {
+    background: #b30047;
+    color: white;
+    border: 2px solid #ffe5b4;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 15px rgba(249, 224, 118, 0.3);
+}
+
+.carousel-btn:hover {
+    background: #9e2b4f;
+    transform: scale(1.1);
+    box-shadow: 0 0 20px #f9e076;
+}
+
+.photo-caption {
+    font-size: 1.3rem;
+    color: #b30047;
+    font-weight: bold;
+    margin-top: 15px;
+    font-style: italic;
+    text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.modal-instruction {
+    margin-top: 25px;
+    padding: 15px;
+    background: #ffe6ec;
+    border-radius: 15px;
+    color: #b30047;
+    font-size: 0.95rem;
+    border: 1px dashed #d43f6b;
+}
+
+/* --------------------------------------------- */
+/* 18. PAILLETTES SCINTILLANTES (BONUS)        */
+/* --------------------------------------------- */
+@keyframes sparkle {
+    0% { opacity: 0; transform: scale(0); }
+    50% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(0); }
+}
+
+.sparkle {
+    position: fixed;
+    width: 5px;
+    height: 5px;
+    background: #f9e076;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: sparkle 3s infinite;
+    box-shadow: 0 0 10px #f9e076, 0 0 20px #ffb7c5;
+    z-index: 9999;
+}
+
+/* --------------------------------------------- */
+/* 19. RESPONSIVE (mobile)                      */
+/* --------------------------------------------- */
+@media (max-width: 768px) {
+    .game-title { font-size: 2.5rem; }
+    .question-text { font-size: 1.4rem; }
+    .option-btn { font-size: 1.2rem; padding: 20px; }
+    .carousel-slide { height: 200px; }
+    .nav-buttons { flex-direction: column; }
+    .game-btn { width: 100%; }
+}

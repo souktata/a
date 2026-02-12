@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Le Jeu de l'Amour Impossible ❤️💙🤍</title>
+    <link rel="stylesheet" href="jeu-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Musique Perfect d'Ed Sheeran (version instrumentale) -->
+    <audio id="bg-music" loop>
+        <source src="perfect.mp3" type="audio/mpeg">
+        <!-- Remplacez ce lien par votre fichier "Perfect" MP3 -->
+    </audio>
+
+    <!-- Conteneur principal du jeu -->
+    <div class="game-container">
+        <!-- ÉCRAN D'ACCUEIL -->
+        <div id="welcome-screen" class="screen active">
+            <div class="heart-animation-large">
+                <div class="heart-large">❤️</div>
+            </div>
+            <h1 class="game-title">Le Jeu de l'Amour Impossible</h1>
+            <p class="game-subtitle">Chéri, tu dois répondre à des simple questions 😈😈...</p>
+            <p class="instruction-text">Mais attention : Dire "NON" est STRICTEMENT INTERDIT Rodblk ! ❤️😁😎🤷‍♀️👻😈😈😈</p>
+            <button id="start-btn" class="game-btn pulse">
+                <i class="fas fa-play"></i> Commencer le Jeu
+            </button>
+            <div class="rules">
+                <h3><i class="fas fa-exclamation-triangle"></i> Règles du Jeu</h3>
+                <ul>
+                    <li>Toutes les réponses doivent être positives 😈😈</li>
+                    <li>Le bouton "NON" est piégé et se cache 😎</li>
+                    <li>Tu dois atteindre la fin du jeu</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ÉCRAN DE JEU PRINCIPAL -->
+        <div id="game-screen" class="screen">
+            <div class="game-header">
+                <div class="score">❤️ Score d'Amour: <span id="love-score">100</span></div>
+                <div class="level">Niveau: <span id="current-level">1</span>/5</div>
+            </div>
+
+            <div class="question-container">
+                <div class="question-counter">
+                    Question <span id="question-number">1</span> sur 11
+                </div>
+                <div id="question-text" class="question-text">
+                    si aziz 😈 thbni akthar mel mloukhiya ?
+                </div>
+                <div class="emoji-reaction">🤔 ❤️</div>
+            </div>
+
+            <div class="options-container">
+                <!-- BOUTON OUI (fidèle) -->
+                <button id="yes-btn" class="option-btn yes-btn">
+                    <i class="fas fa-heart"></i> OUI, BIEN SÛR!
+                    <span class="btn-subtext">aslan fibeli 😁😋</span>
+                </button>
+
+                <!-- BOUTON NON (fuyard, se cache) -->
+                <button id="no-btn" class="option-btn no-btn">
+                    <i class="fas fa-times"></i> NON, JAMAIS!
+                    <span class="btn-subtext">(3awed😈)</span>
+                </button>
+            </div>
+
+            <div class="game-feedback" id="feedback">
+                Clique sur ta réponse, mon amour! 💖
+            </div>
+
+            <!-- BLOQUEUR quand on clique sur NON -->
+            <div id="blocker" class="blocker">
+                <div class="blocker-content">
+                    <h2>❌ INTERDIT! ❌</h2>
+                    <p> tkoulll LAAAA à ton amough?</p>
+                    <p>C'est impossible!! 😘</p>
+                    <div class="blocker-hearts">💔 ❤️ 💔 ❤️ 💔</div>
+                </div>
+            </div>
+
+            <!-- MESSAGES D'AMOUR FLOTTANTS -->
+            <div id="love-messages" class="love-messages">
+                <div class="message" id="message1">rakk benna! ☀️</div>
+                <div class="message" id="message2">Jou t'aime w rab alem! ♾️</div>
+                <div class="message" id="message3">you are soooooooooooooo sexy ! ✨</div>
+                <div class="message" id="message4">nthoub enaa ! 💓</div>
+                <div class="message" id="message5">aban haja fy hyety! 🌹</div>
+                <div class="message" id="message6">nmout alikk! 💘</div>
+            </div>
+
+            <!-- BOUTONS DE NAVIGATION -->
+            <div class="nav-buttons">
+                <button id="back-to-gallery" class="nav-btn">
+                    <i class="fas fa-images"></i> Voir nos photos
+                </button>
+               
+            </div>
+        </div>
+
+        <!-- ÉCRAN DE VICTOIRE -->
+        <div id="victory-screen" class="screen">
+            <div class="victory-content">
+                <div class="confetti-container" id="confetti-container"></div>
+                
+                <h1 class="victory-title">🎉 Bravo! 🎉</h1>
+                <div class="trophy">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                
+                <p class="victory-text">
+                    sahyt katousi habibi!<br>
+                    kima hyetna voilà tjmch tkoli nope! 😉😁😁😁😎👻
+                </p>
+                
+                <div class="final-score">
+                    <h2>Score Final: <span id="final-score">500</span> points d'amour!</h2>
+                    <div class="hearts-score">❤️ ❤️ ❤️ ❤️ ❤️</div>
+                </div>
+
+                <div class="surprise-box">
+                    <h3><i class="fas fa-gift"></i> Rbaht m3aya.......</h3>
+                    <p>un câlin gratuit à vie! 🤗</p>
+                    <p>Et mon amour w kably w akli w hyetyy! 💑</p>
+                </div>
+
+                <!-- LETTRE D'AMOUR FINALE -->
+                <div class="final-letter">
+                    <h3><i class="fas fa-envelope"></i> Un message pour toi</h3>
+                    <div class="letter-content">
+                        <p>Mon amoughhhhhhh,</p>
+                        <p>habibi w rouhy w hyetyy alblk ena awel marra nhes byh il saint valentin w la omryy hasyt ili en anhb chkounw ala iji fibeli inou nfarhou .</p>
+                        <p>aychek ala kol moment mezyen echtou mak min nharet ili tkabblna.</p>
+                        <p>aychek ala kol kelma hlouwa koltheli men kablekkk nhbk w nmout alikk wsehmni fy ta3bek raby ikhalik liya ya aban haja w anthaf haja dakhlet lehyety w maset kalby nhbk .</p>
+                        <p>aychek ala kol dkika rkadt fiha maya w th7akt fyha maya alaa akal haaj ayachek kahteek salmtch fiiya aychek ala kol souvenirs behy w ala kol 3arka mezyena binetna aychek ala kol chyyy ay hajja ay haja ay dkika ay seconde ay haja </p>
+                        <p>fmch klemm i3abar wllh jemlaaaa </p>
+                        <p class="signature">Ta dulcinée éternelle ❤️</p>
+                    </div>
+                </div>
+
+                <div class="victory-buttons">
+                    <button id="play-again" class="game-btn">
+                        <i class="fas fa-redo"></i> Rejouer
+                    </button>
+                    <button id="see-gallery-victory" class="game-btn">
+                        <i class="fas fa-heart"></i> Voir notre galerie d'amour
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL GALERIE PHOTOS (apparaît au clic sur "Galerie") -->
+    <div id="photo-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2><i class="fas fa-images"></i> Nos plus beaux souvenirs</h2>
+            <div class="carousel-container">
+                <button class="carousel-btn prev-btn"><i class="fas fa-chevron-left"></i></button>
+                <div class="carousel-slide">
+                    <img id="carousel-image" src="images/step1.PNG" >
+                </div>
+                <button class="carousel-btn next-btn"><i class="fas fa-chevron-right"></i></button>
+            </div>
+            <div class="photo-caption" id="photo-caption">Notre premier rendez-vous</div>
+            <p class="modal-instruction">
+            </p>
+        </div>
+    </div>
+
+    <script src="jeu-script.js"></script>
+</body>
+</html>
